@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dario Vannozzi</title>
+
+    <!-- Google Fonts: Newsreader (editorial serif) & Inter (clean UI sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Newsreader', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        paper: '#fafaf9',
+                        ink: '#141413',
+                        muted: '#6b6b66',
+                        rule: '#e4e4e0',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Minimal typographic defaults */
+        body {
+            background-color: #fafaf9;
+            color: #141413;
+            font-feature-settings: "kern" 1, "liga" 1;
+        }
+
+        /* Prevent horizontal overflow */
+        html, body {
+            overflow-x: hidden;
+        }
+
+        /* Understated editorial link underline */
+        .editorial-link {
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            text-decoration-thickness: 1px;
+            text-decoration-color: #c8c8c2;
+            transition: text-decoration-color 0.15s ease, color 0.15s ease;
+        }
+        .editorial-link:hover {
+            text-decoration-color: #141413;
+            color: #141413;
+        }
+
+        /* Smooth, understated section transitions */
+        @keyframes softFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .view-section {
+            display: none;
+        }
+        .view-section.active {
+            display: block;
+            animation: softFadeIn 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Gentle reveal for article reader & lightbox */
+        #article-reader-view:not(.hidden),
+        #articles-index-view:not(.hidden) {
+            animation: softFadeIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        #lightbox:not(.hidden) {
+            animation: softFadeIn 0.75s ease-out forwards;
+        }
+
+        /* Respect user motion preferences */
+        @media (prefers-reduced-motion: reduce) {
+            .view-section.active,
+            #article-reader-view:not(.hidden),
+            #articles-index-view:not(.hidden),
+            #lightbox:not(.hidden) {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-ink selection:text-paper min-h-screen flex flex-col">
+
+    <!-- 1. MINIMAL HEADER -->
+    <header class="sticky top-0 z-40 bg-paper/95 border-b border-rule">
+        <div class="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
+            <!-- Wordmark -->
+            <button data-nav="bio" class="nav-trigger text-sm font-medium tracking-tight text-ink hover:opacity-60 transition-opacity text-left">
+                Dario Vannozzi
+            </button>
+
+            <!-- Essential navigation: 5 items -->
+            <nav aria-label="Primary navigation" class="flex items-center gap-4 sm:gap-7 text-sm">
+                <button data-nav="bio" class="nav-trigger nav-link text-ink font-medium transition-colors">Home</button>
+                <button data-nav="music" class="nav-trigger nav-link text-muted hover:text-ink transition-colors">Music</button>
+                <button data-nav="photos" class="nav-trigger nav-link text-muted hover:text-ink transition-colors">Gallery</button>
+                <button data-nav="contact" class="nav-trigger nav-link text-muted hover:text-ink transition-colors">Contact & Links</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT (Minimal SPA) -->
+    <main class="flex-1 w-full max-w-4xl mx-auto px-6 py-16 sm:py-24">
+
+        <!-- 2. BIO SECTION (HOME) -->
+        <section id="view-bio" class="view-section active space-y-20">
+            <div class="max-w-xl mx-auto text-center space-y-6">
+                <div class="w-40 h-40 mx-auto bg-rule/50 border border-rule overflow-hidden">
+                    <img
+                        src="D:\Foto\Miei\portrait.jpg"
+                        alt="Dario Vannozzi"
+                        class="w-full h-full object-cover"
+                        onerror="this.onerror=null; this.src='https://placehold.co/240x240/e4e4e0/6b6b66?text=DV';"
+                    >
+                </div>
+                <h1 class="font-serif font-light text-3xl sm:text-5xl leading-[1.15] tracking-tight text-ink">
+                    Dario Vannozzi
+                </h1>
+                <p class="text-base sm:text-lg text-muted leading-relaxed font-light">
+                    Words, sounds and images are the tools i use in an attempt to express myself. Working indipendently from Italy to projects that inspire me.
+                </p>
+                <div class="pt-2">
+                    <button data-nav="contact" class="nav-trigger editorial-link text-sm text-ink">
+                        Contact & Links &rarr;
+                    </button>
+                </div>
+            </div>
+
+            <!-- Essential disciplines list -->
+            <div class="border-t border-rule pt-10">
+                <p class="text-xs uppercase tracking-widest text-muted mb-8">Disciplines &amp; Interests</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-8">
+                    <div class="border-t border-rule pt-4">
+                        <h2 class="font-serif text-xl text-ink mb-1.5">Writing &amp; Research</h2>
+                        <p class="text-sm text-muted leading-relaxed font-light">
+                            You can read my papers through my Academia profile in the 'Contact me' section.
+                        </p>
+                    </div>
+                    <div class="border-t border-rule pt-4">
+                        <h2 class="font-serif text-xl text-ink mb-1.5">Photography</h2>
+                        <p class="text-sm text-muted leading-relaxed font-light">
+                            Digital photography and photo editing and design focused on architecture, evocative spaces and concept art.
+                        </p>
+                    </div>
+                    <div class="border-t border-rule pt-4">
+                        <h2 class="font-serif text-xl text-ink mb-1.5">Sound &amp; Music</h2>
+                        <p class="text-sm text-muted leading-relaxed font-light">
+                            Both band and individual projects.
+                        </p>
+                    </div>
+                    <div class="border-t border-rule pt-4">
+    <h2 class="font-serif text-xl text-ink mb-1.5">CV</h2>
+    <p class="text-sm text-muted leading-relaxed font-light mb-2">
+        My Curriculum (IT).
+    </p>
+    <a
+        href="Foto/Site/CV.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="editorial-link text-sm text-ink"
+    >
+        View PDF &rarr;
+    </a>
+</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. MUSIC SECTION -->
+        <section id="view-music" class="view-section space-y-12">
+            <div class="border-b border-rule pb-8">
+                <h1 class="font-serif font-light text-3xl sm:text-4xl text-ink">Music</h1>
+                <p class="text-sm text-muted mt-2 font-light">Band and individual projects.</p>
+            </div>
+
+            <!-- Editorial music index list -->
+            <div id="music-list" class="divide-y divide-rule border-b border-rule">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- 5. GALLERY SECTION -->
+        <section id="view-photos" class="view-section space-y-12">
+            <div class="border-b border-rule pb-8">
+                <h1 class="font-serif font-light text-3xl sm:text-4xl text-ink">Gallery</h1>
+                <p class="text-sm text-muted mt-2 font-light">Visual works shot and edited for inspiration. Click the image to enlarge.</p>
+            </div>
+
+            <!-- Single-column editorial photo display -->
+            <div id="photo-grid" class="grid grid-cols-2 gap-12 max-w-lg mx-auto">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- 6. CONTACT SECTION -->
+        <section id="view-contact" class="view-section">
+            <div class="max-w-2xl space-y-14">
+                <div class="border-b border-rule pb-8 space-y-3">
+                    <h1 class="font-serif font-light text-3xl sm:text-4xl text-ink">Contact me</h1>
+                    <p class="text-sm sm:text-base text-muted font-light leading-relaxed">
+                        For collaborations or exchanging ideas.
+                    </p>
+                </div>
+
+                <!-- Matching small portrait above direct email -->
+                <div class="space-y-6">
+                    <div class="w-32 h-32 bg-rule/50 border border-rule overflow-hidden">
+                        <img
+                            src="D:\Foto\Miei\portrait.jpg"
+                            alt="Dario Vannozzi"
+                            class="w-full h-full object-cover"
+                            onerror="this.onerror=null; this.src='https://placehold.co/240x240/e4e4e0/6b6b66?text=DV';"
+                        >
+                    </div>
+
+                    <!-- Direct email with subtle copy button -->
+                    <div class="space-y-2">
+                        <p class="text-xs uppercase tracking-widest text-muted">EMAIL</p>
+                        <div class="flex flex-wrap items-center gap-4">
+                            <a href="mailto:dariovanno03@gmail.com" class="font-serif text-2xl sm:text-3xl text-ink editorial-link">
+                                dariovanno03@gmail.com
+                            </a>
+                            <button id="copy-email-btn" class="text-xs border border-rule px-3 py-1.5 text-muted hover:text-ink hover:border-ink transition-colors">
+                                Copy
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Minimal social links -->
+                <div class="space-y-3">
+                    <p class="text-xs uppercase tracking-widest text-muted">External Links</p>
+                    <div class="flex flex-wrap gap-6 text-sm text-ink">
+                        <a href="https://www.instagram.com/dariovannozzi/" class="editorial-link">Instagram</a>
+                        <a href="https://pisa.academia.edu/DarioVannozzi" class="editorial-link">Academia</a>
+                        <a href="https://dariovannozzi.bandcamp.com/" class="editorial-link">Bandcamp</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ESSENTIAL FOOTER -->
+    <footer class="border-t border-rule mt-auto">
+        <div class="max-w-4xl mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted">
+            <p class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                <span>&copy; <span id="year">2026</span> Dario Vannozzi</span>
+                <span>&middot;</span>
+                <a href="mailto:dariovanno03@gmail.com" class="hover:text-ink transition-colors">dariovanno03@gmail.com</a>
+            </p>
+            <p>Last updated: December 2026</p>
+        </div>
+    </footer>
+
+    <!-- MINIMAL PHOTO LIGHTBOX -->
+    <div id="lightbox" class="hidden fixed inset-0 z-50 bg-paper/98 flex flex-col items-center justify-center p-4 sm:p-8" role="dialog" aria-modal="true">
+        <button id="lightbox-close" aria-label="Close lightbox" class="absolute top-6 right-6 text-sm text-muted hover:text-ink transition-colors">
+            Close [ESC]
+        </button>
+
+        <div class="relative w-full max-w-4xl flex items-center justify-center">
+            <button id="lightbox-prev" aria-label="Previous photo" class="hidden sm:block absolute -left-12 text-xl text-muted hover:text-ink p-2 transition-colors">&larr;</button>
+            <figure class="w-full flex flex-col items-center">
+                <img id="lightbox-img" src="" alt="" class="max-h-[75vh] w-auto object-contain">
+                <figcaption class="mt-4 flex items-center justify-between w-full max-w-2xl text-xs text-muted">
+                    <span id="lightbox-caption"></span>
+                    <span id="lightbox-meta"></span>
+                </figcaption>
+            </figure>
+            <button id="lightbox-next" aria-label="Next photo" class="hidden sm:block absolute -right-12 text-xl text-muted hover:text-ink p-2 transition-colors">&rarr;</button>
+        </div>
+
+        <!-- Mobile prev/next controls -->
+        <div class="flex sm:hidden items-center gap-8 mt-6 text-sm text-muted">
+            <button id="lightbox-prev-m" class="hover:text-ink">&larr; Previous</button>
+            <button id="lightbox-next-m" class="hover:text-ink">Next &rarr;</button>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         EDITABLE CONTENT ARRAYS
+         Add, edit, or delete entries below without touching the HTML.
+         ============================================================ -->
+    <script>
+
+
+        // 2. MUSIC PROJECTS
+        // Fields:
+        //   year        : release or project year
+        //   title       : project or track title
+        //   type        : e.g., 'EP', 'Field Recording', 'Live Session', 'Single'
+        //   description : brief 1-2 line note
+        //   url         : external link (Bandcamp, SoundCloud, YouTube, etc.) or '#'
+        //   linkLabel   : short link text (e.g., 'Listen →')
+        const MUSIC_PROJECTS = [
+            {
+                year: '',
+                title: '',
+                type: '',
+                description: '',
+                url: '#',
+                linkLabel: ''
+            }
+
+                   ];
+
+        // 3. GALLERY
+        // Fields:
+        //   src     : image URL or relative local path (e.g., 'images/photo1.jpg')
+        //   caption : photo title (Row 1 below image)
+        //   date    : date string (Row 2 below image, e.g., 'November 2026')
+        //   aspect  : 'aspect-[4/5]' for portrait or 'aspect-[4/3]' for landscape
+        const PHOTOS = [
+            {
+                src: 'Foto/Site/tokyo2.png',
+                caption: 'Sayst album inspo 1',
+                date: 'December 2026',
+                aspect: 'aspect-[1/1]'
+            },
+	    {
+		src: 'Foto/Site/saystststststs.png',
+		caption: 'Sayst album inspo 2',
+		date: 'December 2026',
+		aspect: 'aspect-[1/1]'
+	    },
+ 	    {
+		src: 'Foto/Site/DSCN5012.JPG',
+		caption: 'Follonica unedited 1',
+		date: 'December 2026',
+		aspect: 'aspect-[3/4]'
+	    },
+	    {
+		src: 'Foto/Site/DSCN5030.JPG',
+		caption: 'Follonica unedited 2',
+		date: 'December 2026',
+		aspect: 'aspect-[3/4]'
+	    },
+	    {
+		src: 'Foto/Site/DSCN5038.JPG',
+		caption: 'Follonica unedited 3',
+		date: 'December 2026',
+		aspect: 'aspect-[3/4]'
+	    },
+	    {
+		src: 'Foto/Site/DSCN4984.JPG',
+		caption: 'Volterra unedited',
+		date: 'November 2026',
+		aspect: 'aspect-[3/4]'
+	    }
+        ];
+
+        // ============================================================
+        // APPLICATION LOGIC
+        // ============================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            // --- SPA Navigation between sections ---
+            const navTriggers = document.querySelectorAll('.nav-trigger');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('.view-section');
+
+            function switchSection(targetId) {
+                sections.forEach(sec => sec.classList.remove('active'));
+                const target = document.getElementById(`view-${targetId}`);
+                if (target) target.classList.add('active');
+
+                navLinks.forEach(link => {
+                    if (link.dataset.nav === targetId) {
+                        link.classList.remove('text-muted');
+                        link.classList.add('text-ink', 'font-medium');
+                    } else {
+                        link.classList.add('text-muted');
+                        link.classList.remove('text-ink', 'font-medium');
+                    }
+                });
+
+                // Always return to index when navigating to Notes
+                if (targetId === 'notes') {
+                    closeArticle();
+                }
+
+                window.scrollTo({ top: 0, behavior: 'instant' });
+            }
+
+            navTriggers.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    switchSection(btn.dataset.nav);
+                });
+            });
+
+            // --- Music Projects Logic ---
+            const musicList = document.getElementById('music-list');
+            MUSIC_PROJECTS.forEach(project => {
+                const row = document.createElement('div');
+                row.className = 'py-7 flex flex-col sm:flex-row sm:items-baseline justify-between gap-4';
+                row.innerHTML = `
+                    <div class="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-8 flex-1 min-w-0">
+                        <span class="text-xs font-mono text-muted w-16 shrink-0">${project.year}</span>
+                        <div class="space-y-1.5">
+                            <div class="flex flex-wrap items-baseline gap-3">
+                                <h2 class="font-serif text-xl sm:text-2xl text-ink leading-snug">${project.title}</h2>
+                                <span class="text-xs uppercase tracking-wider text-muted">${project.type}</span>
+                            </div>
+                            <p class="text-sm text-muted font-light leading-relaxed max-w-xl">${project.description}</p>
+                        </div>
+                    </div>
+                    <div class="shrink-0 sm:pl-6">
+                        <a href="${project.url}" class="editorial-link text-sm text-ink">${project.linkLabel}</a>
+                    </div>
+                `;
+                musicList.appendChild(row);
+            });
+
+            // --- Photos & Lightbox Logic ---
+            const photoGrid = document.getElementById('photo-grid');
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxCaption = document.getElementById('lightbox-caption');
+            const lightboxMeta = document.getElementById('lightbox-meta');
+            let currentPhotoIndex = 0;
+
+            PHOTOS.forEach((photo, index) => {
+                const figure = document.createElement('figure');
+                figure.className = 'cursor-pointer group';
+                figure.innerHTML = `
+                    <div class="w-full ${photo.aspect} bg-rule/50 overflow-hidden">
+                        <img
+                            src="${photo.src}"
+                            alt="${photo.caption}"
+                            loading="lazy"
+                            class="w-full h-full object-cover group-hover:opacity-90 transition-opacity"
+                        >
+                    </div>
+                    <figcaption class="mt-3 space-y-1">
+                        <p class="font-serif text-lg text-ink leading-snug">${photo.caption}</p>
+                        <p class="text-xs text-muted">${photo.date}</p>
+                    </figcaption>
+                `;
+                figure.addEventListener('click', () => openLightbox(index));
+                photoGrid.appendChild(figure);
+            });
+
+            function updateLightbox() {
+                const photo = PHOTOS[currentPhotoIndex];
+                lightboxImg.src = photo.src;
+                lightboxImg.alt = photo.caption;
+                lightboxCaption.textContent = photo.caption;
+                lightboxMeta.textContent = PHOTOS.length > 1
+                    ? `${photo.date} (${currentPhotoIndex + 1}/${PHOTOS.length})`
+                    : photo.date;
+            }
+
+            function openLightbox(index) {
+                currentPhotoIndex = index;
+                updateLightbox();
+                lightbox.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeLightbox() {
+                lightbox.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+
+            function showPrevPhoto() {
+                currentPhotoIndex = (currentPhotoIndex - 1 + PHOTOS.length) % PHOTOS.length;
+                updateLightbox();
+            }
+
+            function showNextPhoto() {
+                currentPhotoIndex = (currentPhotoIndex + 1) % PHOTOS.length;
+                updateLightbox();
+            }
+
+            document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+            document.getElementById('lightbox-prev').addEventListener('click', showPrevPhoto);
+            document.getElementById('lightbox-next').addEventListener('click', showNextPhoto);
+            document.getElementById('lightbox-prev-m').addEventListener('click', showPrevPhoto);
+            document.getElementById('lightbox-next-m').addEventListener('click', showNextPhoto);
+
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) closeLightbox();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (lightbox.classList.contains('hidden')) return;
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') showPrevPhoto();
+                if (e.key === 'ArrowRight') showNextPhoto();
+            });
+
+            // --- Copy Email to Clipboard ---
+            const copyEmailBtn = document.getElementById('copy-email-btn');
+            copyEmailBtn.addEventListener('click', () => {
+                const tempInput = document.createElement('input');
+                tempInput.value = 'dariovanno03@gmail.com';
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+
+                copyEmailBtn.textContent = 'Copied';
+                setTimeout(() => {
+                    copyEmailBtn.textContent = 'Copy';
+                }, 2000);
+            });
+        });
+    </script>
+</body>
+</html>
