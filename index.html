@@ -472,13 +472,14 @@ switchSection(getViewFromHash(), { updateHash: false });
 
             PHOTOS.forEach((photo, index) => {
                 const figure = document.createElement('figure');
+				const loadingAttr = index < 2 ? 'eager' : 'lazy';
                 figure.className = 'cursor-pointer group';
                 figure.innerHTML = `
                     <div class="w-full ${photo.aspect} bg-rule/50 overflow-hidden">
                         <img
                             src="${photo.src}"
                             alt="${photo.caption}"
-                            loading="lazy"
+                            loading="${loadingAttr}"
                             class="w-full h-full object-cover group-hover:opacity-90 transition-opacity"
                         >
                     </div>
