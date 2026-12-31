@@ -161,7 +161,7 @@
                     <div class="border-t border-rule pt-4">
                         <h2 class="font-serif text-xl text-ink mb-1.5">Writing &amp; Research</h2>
                         <p class="text-sm text-muted leading-relaxed font-light">
-                            You can read my papers through my Academia profile in the 'Contact me' section.
+                            You can read my papers through my Academia profile in the 'Contact & Links' section.
                         </p>
                     </div>
                     <div class="border-t border-rule pt-4">
@@ -383,6 +383,10 @@
         // ============================================================
         document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('year').textContent = new Date().getFullYear();
+			if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+}
+window.scrollTo(0, 0);
 
             // --- SPA Navigation between sections ---
             const navTriggers = document.querySelectorAll('.nav-trigger');
