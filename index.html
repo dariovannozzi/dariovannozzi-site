@@ -215,7 +215,7 @@
             </div>
 
             <!-- Single-column editorial photo display -->
-            <div id="photo-grid" class="grid grid-cols-2 gap-12 max-w-lg mx-auto">
+            <div id="photo-grid" class="grid grid-cols-4 gap-12 max-w-lg mx-auto">
                 <!-- Populated by JS -->
             </div>
         </section>
@@ -389,24 +389,55 @@
 window.scrollTo(0, 0);
 
             // --- SPA Navigation between sections ---
-            const navTriggers = document.querySelectorAll('.nav-trigger');
-            const navLinks = document.querySelectorAll('.nav-link');
-            const sections = document.querySelectorAll('.view-section');
+const navTriggers = document.querySelectorAll('.nav-trigger');
+const navLinks = document.querySelectorAll('.nav-link');
+const sections = document.querySelectorAll('.view-section');
 
-            function switchSection(targetId) {
-                sections.forEach(sec => sec.classList.remove('active'));
-                const target = document.getElementById(`view-${targetId}`);
-                if (target) target.classList.add('active');
+const VALID_VIEWS = ['bio', 'music', 'photos', 'contact'];
 
-                navLinks.forEach(link => {
-                    if (link.dataset.nav === targetId) {
-                        link.classList.remove('text-muted');
-                        link.classList.add('text-ink', 'font-medium');
-                    } else {
-                        link.classList.add('text-muted');
-                        link.classList.remove('text-ink', 'font-medium');
-                    }
-                });
+function getViewFromHash() {
+    const hash = window.location.hash.replace(/^#/, '');
+    return VALID_VIEWS.includes(hash) ? hash : 'bio';
+}
+
+function switchSection(targetId, { updateHash = true } = {}) {
+    const resolvedId = VALID_VIEWS.includes(targetId) ? targetId : 'bio';
+
+    sections.forEach(sec => sec.classList.remove('active'));
+    const target = document.getElementById(`view-${resolvedId}`);
+    if (target) target.classList.add('active');
+
+    navLinks.forEach(link => {
+        if (link.dataset.nav === resolvedId) {
+            link.classList.remove('text-muted');
+            link.classList.add('text-ink', 'font-medium');
+        } else {
+            link.classList.add('text-muted');
+            link.classList.remove('text-ink', 'font-medium');
+        }
+    });
+
+    if (updateHash) {
+        const nextHash = `#${resolvedId}`;
+        if (window.location.hash !== nextHash) {
+            history.pushState({ view: resolvedId }, '', nextHash);
+        }
+    }
+
+    window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+navTriggers.forEach(btn => {
+    btn.addEventListener('click', () => {
+        switchSection(btn.dataset.nav, { updateHash: true });
+    });
+});
+
+window.addEventListener('popstate', () => {
+    switchSection(getViewFromHash(), { updateHash: false });
+});
+
+switchSection(getViewFromHash(), { updateHash: false });
 
                 // Always return to index when navigating to Notes
                 if (targetId === 'notes') {
