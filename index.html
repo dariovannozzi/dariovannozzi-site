@@ -225,7 +225,7 @@
                 <div class="space-y-6">
                     <div class="w-32 h-32 bg-rule/50 border border-rule overflow-hidden">
                         <img
-                            src="D:\Foto\Miei\portrait.jpg"
+                            src="Foto/portrait.jpg"
                             alt="Dario Vannozzi"
                             class="w-full h-full object-cover"
                             onerror="this.onerror=null; this.src='https://placehold.co/240x240/e4e4e0/6b6b66?text=DV';"
@@ -446,7 +446,7 @@
                 figure.innerHTML = `
                     <div class="w-full ${photo.aspect} bg-rule/50 overflow-hidden">
                         <img
-                            src="Foto/portrait.jpg{photo.src}"
+                            src="${photo.src}"
                             alt="${photo.caption}"
                             loading="lazy"
                             class="w-full h-full object-cover group-hover:opacity-90 transition-opacity"
