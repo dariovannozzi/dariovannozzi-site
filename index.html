@@ -439,20 +439,6 @@ window.addEventListener('popstate', () => {
 
 switchSection(getViewFromHash(), { updateHash: false });
 
-                // Always return to index when navigating to Notes
-                if (targetId === 'notes') {
-                    closeArticle();
-                }
-
-                window.scrollTo({ top: 0, behavior: 'instant' });
-            }
-
-            navTriggers.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    switchSection(btn.dataset.nav);
-                });
-            });
-
             // --- Music Projects Logic ---
             const musicList = document.getElementById('music-list');
             MUSIC_PROJECTS.forEach(project => {
