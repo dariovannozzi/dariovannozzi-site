@@ -332,13 +332,13 @@
         //   aspect  : 'aspect-[4/5]' for portrait or 'aspect-[4/3]' for landscape
         const PHOTOS = [
             {
-                src: 'Foto/tokyo2.png',
+                src: 'Foto/tokyo2.jpg',
                 caption: 'Sayst album inspo 1',
                 date: 'December 2026',
                 aspect: 'aspect-[1/1]'
             },
 	    {
-		src: 'Foto/saystststststs.png',
+		src: 'Foto/saystststststs.jpg',
 		caption: 'Sayst album inspo 2',
 		date: 'December 2026',
 		aspect: 'aspect-[1/1]'
@@ -446,7 +446,7 @@
                 figure.innerHTML = `
                     <div class="w-full ${photo.aspect} bg-rule/50 overflow-hidden">
                         <img
-                            src="${photo.src}"
+                            src="Foto/portrait.jpg{photo.src}"
                             alt="${photo.caption}"
                             loading="lazy"
                             class="w-full h-full object-cover group-hover:opacity-90 transition-opacity"
