@@ -32,6 +32,15 @@
     </script>
 
     <style>
+		html {
+    font-size: 18px; /* default 16px -> ~12.5% più grande ovunque */
+}
+
+@media (max-width: 640px) {
+    html {
+        font-size: 17px; /* evita che su smartphone risulti troppo invadente */
+    }
+}
         /* Minimal typographic defaults */
         body {
             background-color: #fafaf9;
@@ -102,7 +111,7 @@
 
     <!-- 1. MINIMAL HEADER -->
     <header class="sticky top-0 z-40 bg-paper/95 border-b border-rule">
-        <div class="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
+        <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
             <!-- Wordmark -->
             <button data-nav="bio" class="nav-trigger text-sm font-medium tracking-tight text-ink hover:opacity-60 transition-opacity text-left">
                 Dario Vannozzi
@@ -119,7 +128,7 @@
     </header>
 
     <!-- MAIN CONTENT (Minimal SPA) -->
-    <main class="flex-1 w-full max-w-4xl mx-auto px-6 py-16 sm:py-24">
+    <main class="flex-1 w-full max-w-5xl mx-auto px-6 py-16 sm:py-24">
 
         <!-- 2. BIO SECTION (HOME) -->
         <section id="view-bio" class="view-section active space-y-20">
@@ -262,7 +271,7 @@
 
     <!-- ESSENTIAL FOOTER -->
     <footer class="border-t border-rule mt-auto">
-        <div class="max-w-4xl mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted">
+        <div class="max-w-5xl mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted">
             <p class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
                 <span>&copy; <span id="year">2026</span> Dario Vannozzi</span>
                 <span>&middot;</span>
